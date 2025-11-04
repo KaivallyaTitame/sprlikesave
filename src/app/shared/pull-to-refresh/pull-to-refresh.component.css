@@ -1,0 +1,91 @@
+.pull-refresh-container {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pull-refresh-indicator {
+  height: 60px;
+  background: transparent;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+}
+
+.pull-refresh-indicator.visible {
+  opacity: 1;
+}
+
+.pull-refresh-indicator.refreshing {
+  animation: refreshBounce 0.3s ease-out;
+}
+
+@keyframes refreshBounce {
+  0% {
+    transform: translateY(-10px);
+  }
+  50% {
+    transform: translateY(25px);
+  }
+  100% {
+    transform: translateY(20px);
+  }
+}
+
+/* NEW LOADER STYLES */
+.custom-loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+  width: 48px;
+}
+
+.custom-loader-svg {
+  animation: rotate 1s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* END NEW LOADER STYLES */
+
+.content-wrapper {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  background: #fafafa;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+.content-wrapper.pulling {
+  transition: none;
+}
+
+.pull-refresh-container.pulling * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.load-more-indicator {
+  background: #fafafa;
+}
+
+.no-more-data {
+  background: #fafafa;
+}
+
+@media (max-width: 768px) {
+  .pull-refresh-indicator {
+    height: 50px;
+  }
+  .custom-loader-container {
+    width: 40px;
+    height: 40px;
+  }
+}
